@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>game trailer</title>
+</head>
+
+<style>
+    *, html, body{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    #trailer{
+        position: fixed;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+    }
+    .intro{
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        padding: 20px;
+        font-size: 20px;
+        font-family: fantasy;
+    }
+    #btn{
+        border: none;
+        padding: 12px;
+        color: whitesmoke;
+        background-color: red;
+        font-weight: 800;
+        margin-top: 20px;
+        width: 200px;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <video autoplay muted id="trailer">
+        <source src="asset/Resident Evil 4 - 3rd Trailer.mp4" type="video/mp4">
+    </video>
+    <div class="intro">
+
+        <center>
+            <h1><img src="asset/ps_logo.png" alt="" width="150" height="150">testing trailer</h1>
+            <p>resident evil 4 game action shoter horor dengan tema zombie yang menjadikan salah francise game resident evil terkenal</p>
+            <button id="btn" onclick="triggerbtn()">pause</button>
+        </center>
+
+    </div>
+
+    <script>
+        const btn = document.getElementById("btn")
+        const trailer = document.getElementById("trailer")
+
+        function triggerbtn(){
+            if(trailer.paused){
+                trailer.play()
+                btn.innerHTML = "pause"
+            }else{
+                trailer.pause()
+                btn.innerHTML = "play"
+            }
+        }
+    </script>
+</body>
+</html>
